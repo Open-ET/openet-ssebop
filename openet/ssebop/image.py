@@ -512,6 +512,15 @@ class Image:
             # TODO: Add checks for the remap lists
             self.lc_ag_classes = self.kwargs['lc_ag_classes']
             self.lc_anom_classes = self.kwargs['lc_anom_classes']
+            # Convert comma separated strings to list
+            if isinstance(self.lc_ag_classes, str):
+                self.lc_ag_classes = [
+                    int(c.strip()) for c in self.lc_ag_classes.split(",") if c.strip()
+                ]
+            if isinstance(self.lc_anom_classes, str):
+                self.lc_anom_classes = [
+                    int(c.strip()) for c in self.lc_anom_classes.split(",") if c.strip()
+                ]
         else:
             raise ValueError(f'lc_source not set or unsupported\n')
 
