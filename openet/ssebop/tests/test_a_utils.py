@@ -65,12 +65,25 @@ def test_c_to_k(c=20, k=293.15, tol=0.000001):
 @pytest.mark.parametrize(
     'input, expected',
     [
-        ['2015-07-13T18:33:39', 1436745600000],
-        ['2015-07-13T00:00:00', 1436745600000],
+        ['2015-07-13T18:33:39', '2015-07-13T00:00:00'],
+        ['2015-07-13T00:00:00', '2015-07-13T00:00:00'],
+
     ]
 )
 def test_date_0utc(input, expected):
-    assert utils.getinfo(utils.date_0utc(ee.Date(input)).millis()) == expected
+    assert utils.date_0utc(ee.Date(input)).format().getInfo() == expected
+
+
+@pytest.mark.parametrize(
+    'input, expected',
+    [
+        ['2015-07-13T18:33:39', 1436745600000],
+        ['2015-07-13T00:00:00', 1436745600000],
+
+    ]
+)
+def test_date_to_time_0utc(input, expected):
+    assert utils.date_to_time_0utc(ee.Date(input)).getInfo() == expected
 
 
 @pytest.mark.parametrize(

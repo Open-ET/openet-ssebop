@@ -498,7 +498,7 @@ def test_Image_from_landsat_c2_sr_exception():
 
 
 def test_Image_from_landsat_c2_sr_scaling():
-    """Test if Landsat SR images images are being scaled"""
+    """Test if Landsat SR images are being scaled"""
     sr_img = ee.Image('LANDSAT/LC08/C02/T1_L2/LC08_044033_20170716')
     # CGM - These reflectances should correspond to 0.1 for RED and 0.2 for NIR
     input_img = (
